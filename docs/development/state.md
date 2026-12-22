@@ -5,6 +5,9 @@
 
 ## Version
 
+**1.6.1** — 2026-12-21. cyrius 6.7.24 and akshara 1.3.3, no source change. x86_64 keeps every
+golden digest. The 16 aarch64 digests are re-recorded: cyrius 6.7.21 made `f64_exp` more accurate there.
+
 **1.6.0** — 2026-11-09. **The 1.6.x line: MCTS where the tree matters**
 ([ADR 0005](../adr/0005-mcts-under-chance.md)).
 - **The task.** `src/chance.cyr`, the casino corridor: 1.4.0's corridor plus GAMBLE, a shortcut that
@@ -192,12 +195,13 @@ scaffold.) **M1 closed** at attn11 1.11.1.
 
 ## Toolchain
 
-- **Cyrius pin**: `6.7.18` (in `cyrius.cyml [package].cyrius`), the latest release and the pin
-  tyche 1.2.2 / rosnet 1.4.1 / akshara 1.3.1 build against. `lib/` byte-matches the 6.7.18 snapshot
-  (mabda 4.2.0 is its bundled leaf), so there is no shadow warning.
+- **Cyrius pin**: `6.7.24` (in `cyrius.cyml [package].cyrius`), the last 6.7.x release;
+  the deps are tyche 1.2.2 / rosnet 1.4.1 / akshara 1.3.3. `lib/` byte-matches the 6.7.24 snapshot
+  (mabda 4.5.4 is its bundled leaf), so there is no shadow warning.
 
 **Pin history:** 6.2.36 → 6.2.37 (0.8.0) → 6.5.27 (1.1.3, 2026-08-17) → 6.6.2 (1.1.4, 2026-09-11) →
-6.6.20 (1.1.5, 2026-11-09) → 6.7.9 (1.2.0, 2026-11-09) → **6.7.18 (1.2.1, 2026-11-09)**. Each bump
+6.6.20 (1.1.5, 2026-11-09) → 6.7.9 (1.2.0, 2026-11-09) → 6.7.18 (1.2.1, 2026-11-09) → **6.7.24 (1.6.1, 2026-12-21)**, which re-recorded the golden
+gate's aarch64 digests (a more accurate `f64_exp` in cyrius 6.7.21). Each bump
 re-ran `cyrius lib sync --full` and re-verified the suite at the new pin. From 6.7.12, a moved pin
 makes `cyrius deps` / `cyrius build` exit 1 until `lib sync --full` runs, so the pin, `lib/` and
 `cyrius.lock` land in one commit. From 6.6.20, bare `cyrius test` also runs the `[build].test`
@@ -339,7 +343,7 @@ Direct (declared in `cyrius.cyml`):
   also its GPU bundle (`dist/rosnet-gpu.cyr`), behind `--gpu`.
 - **[tyche](https://github.com/MacCracken/tyche) 1.2.2** — deterministic PRNG for
   on-policy rollout sampling + weight init. (rosnet's `t_randn` resolves through it.)
-- **[akshara](https://github.com/MacCracken/akshara) 1.3.1** (wired 0.2.1; 1.1.2 → 1.3.1 at 1.5.0, bit-identical) — the
+- **[akshara](https://github.com/MacCracken/akshara) 1.3.3** (wired 0.2.1; 1.1.2 → 1.3.1 at 1.5.0 → 1.3.3 at 1.6.1, bit-identical) — the
   sovereign tokenizer (अक्षर); `corpus_set` builds the byte vocab + packed store,
   `gd_ld` indexes it for rollout prompts. Pure path only — loader/streaming/emit
   consumer symbols (`secure_read_file`/`read_stdin`/`file_seek`) are stubbed unreached.

@@ -12,7 +12,9 @@
 # reorders the policy gradient's sums; search trains only the reward model). 1.4.0 added "mcts"
 # and moved no other case. 1.5.0 runs every case a second time under rosnet's g_gpu (--gpu),
 # against the same digests (docs/adr/0004-gpu-parity-backend.md). 1.6.0 added "chance" and
-# moved no other case. Parameter digests and
+# moved no other case. The move to cyrius 6.7.24 re-recorded the aarch64 column alone, all 16
+# cases: cyrius 6.7.21 made aarch64's f64_exp more accurate (6.7.20's exp put back gives the old
+# digests, 33 / 33). Parameter digests and
 # metric digests are kept apart so a metric-only fix (e.g. a corrected average) cannot hide
 # a training change.
 
@@ -271,22 +273,22 @@ fn gname(n, gpu): i64 {
 # digests, because the device fills the memo's logits tables in rosnet's bit-exact class
 fn run_all(gpu): i64 {
     g_gpu = gpu;
-    check(gname("reinforce", gpu), case_reinforce(), 0x17c1a6f059ac2011, 0xdf24bf2b1fd8f24f);
-    check(gname("ppo", gpu), case_ppo(), 0x94911847ccc64a05, 0x9473589bfb360ea5);
-    check(gname("grpo", gpu), case_grpo(), 0xdbf91e425285622b, 0xaf9b9e8bfb96edc4);
-    check(gname("parity", gpu), case_parity(), 0x3ec19d279b46e344, 0x90d3095342f3b334);
-    check(gname("eff_run", gpu), case_effrun(), 0xd9fcb32675d8bfeb, 0x2bcb4b9d76754522);
-    check(gname("reward", gpu), case_reward(), 0x954cc5d2aab2c6d2, 0xdff18f9afaa94406);
-    check(gname("reasoning", gpu), case_reasoning(), 0xdd1d7657fab8b4ad, 0xedfae6e776c5e000);
-    check(gname("search", gpu), case_search(), 0x9b62159799ce5363, 0x9e96dfe034345e45);
-    check(gname("dpo+kl", gpu), case_dpo(), 0xecbc3983071f5a08, 0x7a93987110499735);
-    check(gname("ipo train", gpu), case_ipo_train(), 0x1321878753f971f3, 0xf6bc95596019afee);
-    check(gname("ipo metric", gpu), case_ipo_metric(), 0x7608c2fa05f72eed, 0x7608adfa05f70b3e);
-    check(gname("kto", gpu), case_kto(), 0x7842b1b30885e058, 0x5cde51b5d0e48db1);
-    check(gname("corpus reinforce", gpu), case_corpus(), 0xe3e9df5346490389, 0x49dabcd2a1a09b2b);
-    check(gname("mcts", gpu), case_mcts(), 0x55524cb2abddbc6d, 0x94eb754bdb1111e3);
-    check(gname("chance", gpu), case_chance(), 0x06adcab7bbe43688, 0x9e2b06e4d8e043e9);
-    check(gname("pref ingest", gpu), case_pref(), 0xfea56cab63ff976b, 0xbce9385d4c0eadcc);
+    check(gname("reinforce", gpu), case_reinforce(), 0x17c1a6f059ac2011, 0xc480e1ef3caf12dc);
+    check(gname("ppo", gpu), case_ppo(), 0x94911847ccc64a05, 0x9a53014d674563a8);
+    check(gname("grpo", gpu), case_grpo(), 0xdbf91e425285622b, 0x922455a0a6529a1f);
+    check(gname("parity", gpu), case_parity(), 0x3ec19d279b46e344, 0x0aecac5901ff560b);
+    check(gname("eff_run", gpu), case_effrun(), 0xd9fcb32675d8bfeb, 0xccd1e971553e65b7);
+    check(gname("reward", gpu), case_reward(), 0x954cc5d2aab2c6d2, 0xd02214a551fb32bc);
+    check(gname("reasoning", gpu), case_reasoning(), 0xdd1d7657fab8b4ad, 0xd93027f5aeec4f44);
+    check(gname("search", gpu), case_search(), 0x9b62159799ce5363, 0xb4c80038a3691adb);
+    check(gname("dpo+kl", gpu), case_dpo(), 0xecbc3983071f5a08, 0x1906a496426e0164);
+    check(gname("ipo train", gpu), case_ipo_train(), 0x1321878753f971f3, 0xc6594fe0e8bc76ff);
+    check(gname("ipo metric", gpu), case_ipo_metric(), 0x7608c2fa05f72eed, 0x7608bbfa05f72308);
+    check(gname("kto", gpu), case_kto(), 0x7842b1b30885e058, 0x36cbf621f988aa4e);
+    check(gname("corpus reinforce", gpu), case_corpus(), 0xe3e9df5346490389, 0x60660cea80bb7af3);
+    check(gname("mcts", gpu), case_mcts(), 0x55524cb2abddbc6d, 0xdcd6870a14b30254);
+    check(gname("chance", gpu), case_chance(), 0x06adcab7bbe43688, 0x3558d00569fbf6c2);
+    check(gname("pref ingest", gpu), case_pref(), 0xfea56cab63ff976b, 0x319d69c6083cc9f4);
     g_gpu = 0;
     return 0;
 }

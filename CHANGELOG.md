@@ -4,6 +4,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-21
+
+### Changed
+
+- **Toolchain: cyrius `6.7.18` → `6.7.24`**, the last 6.7.x release, and **akshara `1.3.1` → `1.3.3`**
+  (its default bundle is byte-identical). `lib/` is the full 6.7.24 snapshot plus the deps and `cyrius.lock` is regenerated. No source change. On x86_64 every
+  golden digest and every number the demo prints is unchanged.
+- **aarch64 results move in their last bits, and the golden gate's aarch64 column is re-recorded**
+  (all 16 cases; the x86_64 column is untouched). cyrius 6.7.21 made aarch64's `f64_exp` more accurate, and softmax and the reward model call it.
+  With 6.7.20's `f64_exp` put back, all 33 checks pass on the old digests, so nothing else moved. The
+  demo's and `--pref`'s gates still pass on aarch64.
+- **`--pref` skips a malformed row it used to half-read.** bayan's JSON parser now refuses a line with a
+  raw control byte, bytes that are not UTF-8, or a member it cannot read; it used to return the fields
+  before the defect. Such a row counts as malformed. Rows ifran exports are unaffected.
+
 ## [1.6.0] - 2026-11-09
 
 The 1.6.x roadmap line: MCTS on a task where the tree, not just the value, matters, gated

@@ -4,7 +4,7 @@ version = "${file:VERSION}"
 description = "tarka — sovereign reasoning & reinforcement-learning reference in Cyrius (the agency counterpoint to attn11)"
 license = "GPL-3.0-only"
 language = "cyrius"
-cyrius = "6.7.18"
+cyrius = "6.7.24"
 repository = "https://github.com/MacCracken/tarka"
 
 [build]
@@ -51,5 +51,5 @@ modules = ["dist/rosnet.cyr", "dist/rosnet-gpu.cyr"]
 # come from [deps.rosnet] above. One tokenizer, shared with attn11.
 [deps.akshara]
 git = "https://github.com/MacCracken/akshara"
-tag = "1.3.1"
+tag = "1.3.3"
 modules = ["dist/akshara.cyr"]
